@@ -2464,6 +2464,79 @@ The initializer is used as part of the Agent Initialization procedure, (see <xre
         </section>
       </section>
     </section>
+    <section anchor="sec-modules" title="The ADM Modules Defined by This Document">
+      <section anchor="sec-yang-ietf-amm">
+        <name>ADM Module for AMM Extensions</name>
+        <t>
+The ADM module in this section implements base extensions to YANG in support of the AMM.
+This includes the following:
+        </t>
+        <ul>
+          <li>Extensions to support ADM Metadata (see <xref section="4.1.1" target="I-D.ietf-dtn-amm"/>) within a YANG module.</li>
+          <li>Extensions to support AMM Object Types (see <xref section="3.4" target="I-D.ietf-dtn-amm"/>) within a YANG module.</li>
+          <li>Extensions to support Semantic Value Types (see <xref section="3.3" target="I-D.ietf-dtn-amm"/>) within a YANG module.</li>
+        </ul>
+        <sourcecode markers="true" name="ietf-amm.yang" src="modules/ietf-amm.yang" type="yang"/>
+      </section>
+      <section anchor="sec-yang-ietf-amm-semtype">
+        <name>ADM Module for Semantic Type Introspection</name>
+        <t>
+The ADM module in this section implements the entities described in <xref section="4.2.2" target="I-D.ietf-dtn-amm"/>.
+This includes an IDENT object hierarchy which allows introspection of semantic types in ARI syntax.
+        </t>
+        <sourcecode markers="true" name="ietf-amm-semtype.yang" src="modules/ietf-amm-semtype.yang" type="yang"/>
+      </section>
+      <section anchor="sec-yang-ietf-amm-base">
+        <name>ADM Module for AMM Semantic Types and Unions</name>
+        <t>
+The ADM module in this section implements base semantic types defined by the AMM.
+This includes the following:
+        </t>
+        <ul>
+          <li>Simple types described in <xref section="4.2.3" target="I-D.ietf-dtn-amm"/>.</li>
+          <li>Container types described in <xref section="4.2.4" target="I-D.ietf-dtn-amm"/>.</li>
+          <li>Union types described in <xref section="4.2.5" target="I-D.ietf-dtn-amm"/>.</li>
+        </ul>
+        <sourcecode markers="true" name="ietf-amm-base.yang" src="modules/ietf-amm-base.yang" type="yang"/>
+      </section>
+      <section anchor="sec-yang-ietf-network-base">
+        <name>ADM Module for Base Networking Objects</name>
+        <t>
+The ADM module in this section implements IDENT objects and semantic types associated with abstract networking identifiers and endpoints.
+Specific networking technologies and protocols can derive from the abstract bases to implement concrete protocol-specific logic.
+        </t>
+        <sourcecode markers="true" name="ietf-network-base.yang" src="modules/ietf-network-base.yang" type="yang"/>
+      </section>
+      <section anchor="sec-yang-displayhints">
+        <name>IANA Assignments for display-hint</name>
+        <t>
+The ADM module in this section defines display-hint-derived IDENT objects described in <xref section="3.3.1" target="I-D.ietf-dtn-amm"/> for specific representations.
+        </t>
+        <sourcecode markers="true" name="iana-display-hints.yang" src="modules/iana-display-hints.yang" type="yang"/>
+      </section>
+      <section anchor="sec-yang-agentadm">
+        <name>ADM Module for DTNMA Agents</name>
+        <t>
+The ADM module in this section implements the entities described in <xref section="4.3" target="I-D.ietf-dtn-amm"/>.
+This includes the following:
+        </t>
+        <ul>
+          <li>Introspective access to the ADMs supported by the Agent.</li>
+          <li>Introspective access to the VARs in ODMs.</li>
+          <li>A feature and introspective access to rules in ODMs.</li>
+          <li>A report template used to announce presence of an Agent.</li>
+          <li>Base helper controls and arithmetic operators</li>
+        </ul>
+        <sourcecode markers="true" name="ietf-dtnma-agent.yang" src="modules/ietf-dtnma-agent.yang" type="yang"/>
+      </section>
+      <section anchor="sec-yang-acladm">
+        <name>ADM Module for DTNMA Agent Access Control Lists</name>
+        <t>
+The ADM module in this section implements the entities described in <xref section="A" target="I-D.ietf-dtn-amm"/>.
+        </t>
+        <sourcecode markers="true" name="ietf-dtnma-agent-acl.yang" src="modules/ietf-dtnma-agent-acl.yang" type="yang"/>
+      </section>
+    </section>
     <section anchor="sec-auth-consid" title="ADM Author Considerations">
       <t>
 All of the logical design considerations from <xref section="7" target="I-D.ietf-dtn-amm"/> apply to authors of ADM modules when considering the naming and behaviors of AMM object instances.
@@ -2662,77 +2735,6 @@ It does not address what the contents of those ADMs are or any security consider
         </reference>
       </references>
     </references>
-    <section anchor="sec-yang-ietf-amm">
-      <name>ADM Module for AMM Extensions</name>
-      <t>
-The ADM module in this section implements base extensions to YANG in support of the AMM.
-This includes the following:
-      </t>
-      <ul>
-        <li>Extensions to support ADM Metadata (see <xref section="4.1.1" target="I-D.ietf-dtn-amm"/>) within a YANG module.</li>
-        <li>Extensions to support AMM Object Types (see <xref section="3.4" target="I-D.ietf-dtn-amm"/>) within a YANG module.</li>
-        <li>Extensions to support Semantic Value Types (see <xref section="3.3" target="I-D.ietf-dtn-amm"/>) within a YANG module.</li>
-      </ul>
-      <sourcecode markers="true" name="ietf-amm.yang" src="modules/ietf-amm.yang" type="yang"/>
-    </section>
-    <section anchor="sec-yang-ietf-amm-semtype">
-      <name>ADM Module for Semantic Type Introspection</name>
-      <t>
-The ADM module in this section implements the entities described in <xref section="4.2.2" target="I-D.ietf-dtn-amm"/>.
-This includes an IDENT object hierarchy which allows introspection of semantic types in ARI syntax.
-      </t>
-      <sourcecode markers="true" name="ietf-amm-semtype.yang" src="modules/ietf-amm-semtype.yang" type="yang"/>
-    </section>
-    <section anchor="sec-yang-ietf-amm-base">
-      <name>ADM Module for AMM Semantic Types and Unions</name>
-      <t>
-The ADM module in this section implements base semantic types defined by the AMM.
-This includes the following:
-      </t>
-      <ul>
-        <li>Simple types described in <xref section="4.2.3" target="I-D.ietf-dtn-amm"/>.</li>
-        <li>Container types described in <xref section="4.2.4" target="I-D.ietf-dtn-amm"/>.</li>
-        <li>Union types described in <xref section="4.2.5" target="I-D.ietf-dtn-amm"/>.</li>
-      </ul>
-      <sourcecode markers="true" name="ietf-amm-base.yang" src="modules/ietf-amm-base.yang" type="yang"/>
-    </section>
-    <section anchor="sec-yang-ietf-network-base">
-      <name>ADM Module for Base Networking Objects</name>
-      <t>
-The ADM module in this section implements IDENT objects and semantic types associated with abstract networking identifiers and endpoints.
-Specific networking technologies and protocols can derive from the abstract bases to implement concrete protocol-specific logic.
-      </t>
-      <sourcecode markers="true" name="ietf-network-base.yang" src="modules/ietf-network-base.yang" type="yang"/>
-    </section>
-    <section anchor="sec-yang-displayhints">
-      <name>IANA Assignments for display-hint</name>
-      <t>
-The ADM module in this section defines display-hint-derived IDENT objects described in <xref section="3.3.1" target="I-D.ietf-dtn-amm"/> for specific representations.
-      </t>
-      <sourcecode markers="true" name="iana-display-hints.yang" src="modules/iana-display-hints.yang" type="yang"/>
-    </section>
-    <section anchor="sec-yang-agentadm">
-      <name>ADM Module for DTNMA Agents</name>
-      <t>
-The ADM module in this section implements the entities described in <xref section="4.3" target="I-D.ietf-dtn-amm"/>.
-This includes the following:
-      </t>
-      <ul>
-        <li>Introspective access to the ADMs supported by the Agent.</li>
-        <li>Introspective access to the VARs in ODMs.</li>
-        <li>A feature and introspective access to rules in ODMs.</li>
-        <li>A report template used to announce presence of an Agent.</li>
-        <li>Base helper controls and arithmetic operators</li>
-      </ul>
-      <sourcecode markers="true" name="ietf-dtnma-agent.yang" src="modules/ietf-dtnma-agent.yang" type="yang"/>
-    </section>
-    <section anchor="sec-yang-acladm">
-      <name>ADM Module for DTNMA Agent Access Control Lists</name>
-      <t>
-The ADM module in this section implements the entities described in <xref section="A" target="I-D.ietf-dtn-amm"/>.
-    </t>
-      <sourcecode markers="true" name="ietf-dtnma-agent-acl.yang" src="modules/ietf-dtnma-agent-acl.yang" type="yang"/>
-    </section>
     <section numbered="false" removeInRFC="true">
       <name>Implementation Status</name>
       <t>
@@ -2758,7 +2760,7 @@ A full implementation in Python language of the ADM module encoding and decoding
 This repository includes unit test vectors for verifying ADM module encoding and decoding and is used as the basis of ADM syntax checking and formatting tools in the ADM modules in this document.
       </t>
       <t>
-The ADM modules present in Appendix A through D are version controlled in their original form in the repository <xref target="github-dtnma-adms"/>.
+The ADM modules present in <xref target="sec-modules"/> are version controlled in their original form in the repository <xref target="github-dtnma-adms"/>.
       </t>
       <t>
 An implementation of the models themselves is part of the C11 language REFDA library managed under the source repository <xref target="github-dtnma-tools"/>.
